@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "Klai in Slack: Bolt for Python service that answers from the Partner API (SPEC-SLACK-001)."
 requires-python = ">=3.12"
 dependencies = [
-    "slack-bolt==1.31.0",
+    "slack-bolt==1.31.1",
     "slack-sdk==3.49.0",
     # slack_sdk's async web client and Bolt's async adapters run on aiohttp.
     "aiohttp>=3.11",
