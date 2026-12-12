@@ -231,7 +231,7 @@ services:
   # ─── PostgreSQL ───────────────────────────────────────────────────────────
   postgres:
     logging: *log-rotation
-    image: pgvector/pgvector:0.8.7-pg18
+    image: pgvector/pgvector:1.0.0-pg18
     restart: unless-stopped
     volumes:
       - postgres-data:/var/lib/postgresql
