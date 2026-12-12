@@ -18,6 +18,25 @@ permissions:
   actions: read
 
 jobs:
+  # A new advisory can appear without a push or a Renovate branch. Keep
+  # this independent of the app token and of failures in the drift check.
+  dependencies:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1  # v7.1.0
+        with:
+          node-version: 26
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+        with:
+          version: "0.13.13"
+          python-version: "3.13"
+      - run: bash scripts/audit-dependencies.sh
+
   drift:
     runs-on: ubuntu-latest
     steps:
