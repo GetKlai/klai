@@ -1497,7 +1497,7 @@ services:
 
   grafana:
     logging: *log-rotation
-    image: grafana/grafana:13.3.2
+    image: grafana/grafana:13.4.0
     restart: unless-stopped
     volumes:
       - grafana-data:/var/lib/grafana
