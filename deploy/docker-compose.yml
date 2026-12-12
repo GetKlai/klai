@@ -320,7 +320,7 @@ services:
   # ─── Zitadel ──────────────────────────────────────────────────────────────
   zitadel:
     logging: *log-rotation
-    image: ghcr.io/zitadel/zitadel:v4.20.5
+    image: ghcr.io/zitadel/zitadel:v4.22.0
     restart: unless-stopped
     ports:
       - "127.0.0.1:8080:8080"
@@ -1272,7 +1272,7 @@ services:
   # worker: neither 6.2.6 nor 7.0.0 reads them.
   glitchtip-web:
     logging: *log-rotation
-    image: glitchtip/glitchtip:7.0.0
+    image: glitchtip/glitchtip:7.0.1
     restart: unless-stopped
     depends_on:
       postgres:
@@ -1304,7 +1304,7 @@ services:
 
   glitchtip-migrate:
     logging: *log-rotation
-    image: glitchtip/glitchtip:7.0.0
+    image: glitchtip/glitchtip:7.0.1
     # GlitchTip 7's own pre-deploy entrypoint (manage.py init_database): it
     # migrates under a Postgres advisory lock. The web service runs the same
     # initialisation when it starts, and a bare `manage.py migrate` next to it
@@ -1327,7 +1327,7 @@ services:
 
   victoriametrics:
     logging: *log-rotation
-    image: victoriametrics/victoria-metrics:v1.157.0
+    image: victoriametrics/victoria-metrics:v1.158.0
     restart: unless-stopped
     volumes:
       - victoriametrics-data:/storage
@@ -1466,7 +1466,7 @@ services:
 
   alloy:
     logging: *log-rotation
-    image: grafana/alloy:v1.22.0
+    image: grafana/alloy:v1.22.1
     restart: unless-stopped
     volumes:
       - ./alloy/config.alloy:/etc/alloy/config.alloy:ro
@@ -1580,7 +1580,7 @@ services:
 
   docling-serve:
     logging: *log-rotation
-    image: ghcr.io/docling-project/docling-serve:v1.39.0
+    image: ghcr.io/docling-project/docling-serve:v1.42.0
     restart: unless-stopped
     environment:
       # Portal-api may need to retry /v1/result after a transient
@@ -2274,7 +2274,7 @@ services:
   #   - Web endpoint on :3902 (anonymous reads via Caddy /kb-images/ route)
   garage:
     logging: *log-rotation
-    image: dxflrs/garage:v2.5.0
+    image: dxflrs/garage:v2.6.0
     restart: unless-stopped
     volumes:
       - /opt/klai/garage-meta:/var/lib/garage/meta
@@ -2461,7 +2461,7 @@ services:
 
   firecrawl-api:
     logging: *log-rotation
-    image: ghcr.io/firecrawl/firecrawl:2.11.831
+    image: ghcr.io/firecrawl/firecrawl:2.11.948
     restart: unless-stopped
     environment:
       PORT: "3002"
@@ -2690,7 +2690,7 @@ services:
   # health check.
   fider:
     logging: *log-rotation
-    image: getfider/fider:v0.40.0
+    image: getfider/fider:v0.42.0
     restart: unless-stopped
     environment:
       BASE_URL: https://feedback.${DOMAIN}
@@ -2735,7 +2735,7 @@ services:
   # 3.0.3 -> 3.4.0 in one run, 12 migrations), so no stepping is needed.
   umami:
     logging: *log-rotation
-    image: ghcr.io/umami-software/umami:3.5.0
+    image: ghcr.io/umami-software/umami:3.5.1
     restart: unless-stopped
     environment:
       DATABASE_URL: postgresql://umami:${UMAMI_POSTGRES_PASSWORD}@umami-postgres:5432/umami
