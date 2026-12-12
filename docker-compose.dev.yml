@@ -4,7 +4,7 @@
 
 services:
   postgres:
-    image: pgvector/pgvector:0.8.7-pg18
+    image: pgvector/pgvector:1.0.0-pg18
     restart: unless-stopped
     ports:
       - "127.0.0.1:5434:5432"
