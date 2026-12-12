@@ -34,14 +34,6 @@
     'pep621',
   ],
 
-  // klai-hubspot is a sandbox-only POC (HubSpot Help Desk card, last real
-  // commit 2026-05-27) that ships through HubSpot's own `hs project deploy`
-  // lifecycle, not through this repo's CI. No workflow touches the path, so
-  // its PRs can never get the required `quality` check and would sit open
-  // forever — and merging them would not reach anything running anyway.
-  // Re-enable the moment it gets a build/deploy job here.
-  ignorePaths: ['klai-hubspot/**'],
-
   // Renovate merges through the API itself instead of arming GitHub's
   // auto-merge. Verified on PR #920 (2026-08-14): every check green, GitHub
   // auto-merge armed, and it still sat there — GitHub's auto-merge evaluates
@@ -160,13 +152,8 @@
   // Supported for uv.lock via the pep621 manager and for package-lock.json via
   // npm (docs.renovatebot.com/modules/manager/pep621).
   //
-  // Automerged, deliberately. A lock refresh has the widest blast radius of
-  // anything Renovate does, which argues for review — but requiring review is
-  // exactly what let the locks rot for 28 weeks in the first place, and the
-  // realistic failure mode is nobody looking, not somebody looking and
-  // catching something. Every service now gates on lint + pip-audit + its own
-  // test suite, a failed deploy opens a ci-failure issue, and the refresh
-  // lands as one squash commit that `git revert` undoes cleanly.
+  // Keep each project's refresh independent: Renovate stops
+  // updating a branch after a human edits it.
   // Weekends, not 'at any time'. 'at any time' was right while the hourly
   // cron was the only scheduler, but since 2026-10-29 Renovate also runs after
   // every merge to main, and a refresh is then found on every run: seven
@@ -182,7 +169,9 @@
     schedule: ['every weekend'],
     automerge: true,
     rebaseWhen: 'conflicted',
-    commitMessageAction: 'Refresh lock files',
+    branchTopic: 'refresh-locks-{{packageFileDir}}',
+    commitMessageAction: 'Refresh lock files for',
+    commitMessageTopic: '{{packageFileDir}}',
   },
 
   // Renovate's docker-compose manager only reads `image:` keys. The Vexa bot

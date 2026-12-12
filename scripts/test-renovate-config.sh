@@ -262,6 +262,9 @@ assert_line "$config" \
   "    npm: '^11'," \
   'lock files must be generated with the npm major that CI installs them with'
 assert_line "$config" \
+  "    branchTopic: 'refresh-locks-{{packageFileDir}}'," \
+  'an edited maintenance branch must not block lock refreshes in every other project'
+assert_line "$config" \
   "      allowedVersions: '<2.0.0'," \
   'solid-js must stay below 2 while scripts/version-drift-holds.txt lists solid-js-2 (a major that cannot install must not sit as an automerge PR)'
 assert_contains "$config" \
