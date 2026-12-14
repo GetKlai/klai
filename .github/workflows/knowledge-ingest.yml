@@ -46,7 +46,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
         with:
-          version: "0.13.13"
+          version: "0.13.14"
           python-version: "3.12"
           enable-cache: true
       # Dependency vulnerability gate. This service had 8 findings that went
@@ -131,7 +131,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
         with:
-          version: "0.13.13"
+          version: "0.13.14"
           python-version: "3.12"
           enable-cache: true
       - name: Prepare Alembic version schema
@@ -194,7 +194,7 @@ jobs:
       - name: Install uv
         uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
         with:
-          version: "0.13.13"
+          version: "0.13.14"
           enable-cache: true
 
       - name: Guard — single alembic head (knowledge schema)
