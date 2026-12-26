@@ -1168,15 +1168,15 @@ wheels = [
 
 [[package]]
 name = "sse-starlette"
-version = "4.0.2"
+version = "4.0.3"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "anyio" },
     { name = "starlette" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/cf/da/71994d1a28a031c9b295196317ce1131c0c2f6e015ecfff7f2613cd33793/sse_starlette-4.0.2.tar.gz", hash = "sha256:525f5965119cfe176966e305a54cd21ffe804df812e8d77263626c4e15859cc5", size = 61057, upload-time = "2026-12-25T13:19:11.544Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/58/af/24c17900062dc8707632fa44de66573d6dc587d4fb3fe270a0f74be3c9a2/sse_starlette-4.0.3.tar.gz", hash = "sha256:e5c1b6f43ff93c072b086902b8be604d94c74baa804901e2d0c8aac1adf751e4", size = 61666, upload-time = "2026-12-26T12:11:44.477Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/ef/a7/23048865d42f11e6123915fa829dfe96c15aac737e930827161bf61a9561/sse_starlette-4.0.2-py3-none-any.whl", hash = "sha256:e35ab25d2e5331e7e3bdb86dff5b962561445e599f0e3877bc63721dd5d8b0d3", size = 24089, upload-time = "2026-12-25T13:19:09.963Z" },
+    { url = "https://files.pythonhosted.org/packages/5d/79/8c3013eaa33ebb0b9fb4c809f62863347e996eba5028f45548ae925dc5ab/sse_starlette-4.0.3-py3-none-any.whl", hash = "sha256:bc6cd3ba338313a10e4c44329e4ae1382d95e86bc6ea1349db3c390eef033384", size = 23941, upload-time = "2026-12-26T12:11:42.895Z" },
 ]
 
 [[package]]
@@ -1212,7 +1212,7 @@ wheels = [
 
 [[package]]
 name = "typer"
-version = "0.29.5"
+version = "0.30.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "annotated-doc" },
@@ -1221,9 +1221,9 @@ dependencies = [
     { name = "rich" },
     { name = "shellingham" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/a8/84/3551659d0d3d54c329b8ac35754c17e4e1270f59910c2c1e5a13f7366d29/typer-0.29.5.tar.gz", hash = "sha256:10a9806f2b03a5579ab2ebce39c5daba9c268b61b1a3e485db040ea0e1342e68", size = 209246, upload-time = "2026-12-18T15:48:00.796Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/52/9f/df6b600715d9569bb96ff4e485d593afc4ea06b22dcd1deb7ff13ce371dd/typer-0.30.0.tar.gz", hash = "sha256:dd5c3eebc80950315244644a2234942f4fd468561d1b7e32ec42ac0d460031af", size = 212687, upload-time = "2026-12-26T11:53:41.077Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/0b/83/931bcfca2b987c78713060d24dcd017f39584588d0a6e0caafff037a4089/typer-0.29.5-py3-none-any.whl", hash = "sha256:4faa8363dddaf3637e17aa3c172ae6d8e036da07cf8956d405e9acaff78d737b", size = 124255, upload-time = "2026-12-18T15:47:59.879Z" },
+    { url = "https://files.pythonhosted.org/packages/5c/9d/fb70ae7b413bc9c8daafd0d4a6187abc1aa997834d8c86b83f294f907cfe/typer-0.30.0-py3-none-any.whl", hash = "sha256:10020d10bb8fba0bdd6509753e04f585e7e187984519e4d0d829b3e0cabf78d2", size = 124315, upload-time = "2026-12-26T11:53:39.744Z" },
 ]
 
 [[package]]
