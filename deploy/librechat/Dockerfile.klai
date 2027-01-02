@@ -19,7 +19,7 @@
 # incident, so the CI workflow resolves it from the image and the build
 # asserts the two agree.
 
-ARG LIBRECHAT_TAG=v0.8.9
+ARG LIBRECHAT_TAG=v0.9.0
 
 # --------------------------------------------------------------------------
 # Lane A — @librechat/agents
